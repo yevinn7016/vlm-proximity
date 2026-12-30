@@ -259,7 +259,7 @@ vlm-proximity/
 | 담당자 | 역할 | 주요 업무 |
 |---|---|---|
 | [김예빈](https://github.com/yevinn7016) | Dataset Generation | Isaac Sim 환경 구축, 데이터셋 생성, GT 산출, QC 및 데이터셋 관리 |
-| [유채원] (https://github.com/chaewon12345) | VLM Baseline & Fine-tuning | GPU 서버 실험 환경 운영, VLM 비교 및 모델 선정, 학습 데이터 변환, LoRA 학습·추론, 1차 결과 분석 |
+| [유채원](https://github.com/chaewon12345) | VLM Baseline & Fine-tuning | GPU 서버 실험 환경 운영, VLM 비교 및 모델 선정, 학습 데이터 변환, LoRA 학습·추론, 1차 결과 분석 |
 | Team Member | 작성 예정 | 작성 예정 |
 
 ---
