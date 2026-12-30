@@ -1,0 +1,23 @@
+{
+  "qa": "scratch/chaewon/qa5_v63mt/v63_MT_v4_QA5_BECA084EB8BAC_ECB59CECA285_20261221/v63_pickplace/qa/v63_pickplace_1000_train_qa5_ko_en.jsonl",
+  "split": "train",
+  "rows": 8000,
+  "examples": 8000,
+  "missing_images": 0,
+  "gt_leak_in_prompt": 0,
+  "no_metadata": 0,
+  "images": 800,
+  "prompt_version": "b1_pilot_2026-11-25_v2",
+  "by_type": {
+    "distance_ko": 800,
+    "distance_en": 800,
+    "zone_ko": 800,
+    "zone_en": 800,
+    "relative_position_ko": 800,
+    "relative_position_en": 800,
+    "explanation_ko": 800,
+    "explanation_en": 800,
+    "closest_robot_ko": 800,
+    "closest_robot_en": 800
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "qa": "/nfs/team/vlm-proximity/processed/qa2/v63_train_qa2_ko_en.jsonl",
+  "split": "train",
+  "rows": 3200,
+  "examples": 3200,
+  "missing_images": 0,
+  "gt_leak_in_prompt": 0,
+  "no_metadata": 0,
+  "images": 800,
+  "prompt_version": "b1_pilot_2026-11-25_v2",
+  "by_type": {
+    "distance_ko": 800,
+    "distance_en": 800,
+    "zone_ko": 800,
+    "zone_en": 800
+  }
+}

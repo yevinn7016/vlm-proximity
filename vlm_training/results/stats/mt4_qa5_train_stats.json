@@ -1,0 +1,23 @@
+{
+  "qa": "scratch/chaewon/qa5_v63mt/v63_MT_v4_QA5_BECA084EB8BAC_ECB59CECA285_20261221/mt_v4_machine_tending/qa/mt_v4_machine_tending_500_train_qa5_ko_en.jsonl",
+  "split": "train",
+  "rows": 4000,
+  "examples": 4000,
+  "missing_images": 0,
+  "gt_leak_in_prompt": 0,
+  "no_metadata": 0,
+  "images": 400,
+  "prompt_version": "b1_pilot_2026-11-25_v2",
+  "by_type": {
+    "distance_ko": 400,
+    "distance_en": 400,
+    "zone_ko": 400,
+    "zone_en": 400,
+    "relative_position_ko": 400,
+    "relative_position_en": 400,
+    "explanation_ko": 400,
+    "explanation_en": 400,
+    "closest_robot_ko": 400,
+    "closest_robot_en": 400
+  }
+}

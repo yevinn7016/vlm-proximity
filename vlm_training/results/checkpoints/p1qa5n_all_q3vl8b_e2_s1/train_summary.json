@@ -1,0 +1,23 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "data": "/nfs/team/vlm-proximity/processed/qa5n/all_train",
+  "n": 12000,
+  "rank": 16,
+  "lr": 0.0001,
+  "epochs": 2.0,
+  "bs": 4,
+  "grad_accum": 4,
+  "max_steps": -1,
+  "start": "2026-12-27T19:16:03",
+  "end": "2026-12-27T22:07:40",
+  "wall_s": 10296.4,
+  "train_runtime": 10294.9992,
+  "train_samples_per_second": 2.331,
+  "train_steps_per_second": 0.146,
+  "total_flos": 1.3196252891996652e+18,
+  "train_loss": 0.24197883637746176,
+  "epoch": 2.0,
+  "gpu_util_avg": 96.6,
+  "gpu_util_max": 99,
+  "gpu_mem_peak_gb": 22.7
+}
