@@ -1,0 +1,241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Collaborative Robot Spatial Proximity Metadata",
+  "description": "A-team draft based on the Isaac Sim handoff document. Schema version 1.1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "sample_id",
+    "scene_id",
+    "scene_family_id",
+    "episode_id",
+    "process",
+    "split",
+    "sim_time_s",
+    "frame_index",
+    "seed",
+    "coordinate_system",
+    "robot",
+    "human",
+    "payload",
+    "distance",
+    "camera",
+    "visibility",
+    "image_path",
+    "qc_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.1"
+    },
+    "sample_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scene_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scene_family_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "episode_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "process": {
+      "enum": ["pick_place", "machine_tending", "palletizing"]
+    },
+    "split": {
+      "enum": ["train", "val", "test"]
+    },
+    "sim_time_s": {
+      "type": "number",
+      "minimum": 0
+    },
+    "frame_index": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "seed": {
+      "type": ["integer", "null"]
+    },
+    "coordinate_system": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["frame", "up_axis", "units"],
+      "properties": {
+        "frame": {"const": "world"},
+        "up_axis": {"const": "Z"},
+        "units": {"const": "m"}
+      }
+    },
+    "robot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model",
+        "gripper",
+        "joint_angles_rad",
+        "tcp_world_m",
+        "tcp_offset_m",
+        "links"
+      ],
+      "properties": {
+        "model": {"type": "string"},
+        "gripper": {"type": "string"},
+        "joint_angles_rad": {
+          "type": ["array", "null"],
+          "items": {"type": "number"}
+        },
+        "tcp_world_m": {"$ref": "#/$defs/nullable_vector3"},
+        "tcp_offset_m": {"$ref": "#/$defs/nullable_vector3"},
+        "links": {
+          "type": ["array", "null"],
+          "items": {"type": "object"}
+        }
+      }
+    },
+    "human": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "person_id",
+        "pelvis_world_m",
+        "joints_world_m",
+        "body_segments"
+      ],
+      "properties": {
+        "person_id": {"type": "string"},
+        "pelvis_world_m": {"$ref": "#/$defs/nullable_vector3"},
+        "joints_world_m": {
+          "type": ["object", "null"]
+        },
+        "body_segments": {
+          "type": ["array", "null"],
+          "items": {"type": "object"}
+        }
+      }
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "payload_id",
+        "payload_attached",
+        "grasp_state"
+      ],
+      "properties": {
+        "payload_id": {"type": ["string", "null"]},
+        "payload_attached": {"type": "boolean"},
+        "grasp_state": {"type": "string"}
+      }
+    },
+    "distance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "distance_robot_only_m",
+        "distance_payload_m",
+        "distance_min_m",
+        "distance_capsule_m",
+        "distance_rep_m",
+        "closest_component",
+        "closest_human_part",
+        "proximity_label",
+        "boundary_margin_m"
+      ],
+      "properties": {
+        "distance_robot_only_m": {"$ref": "#/$defs/nullable_distance"},
+        "distance_payload_m": {"$ref": "#/$defs/nullable_distance"},
+        "distance_min_m": {"$ref": "#/$defs/nullable_distance"},
+        "distance_capsule_m": {"$ref": "#/$defs/nullable_distance"},
+        "distance_rep_m": {"$ref": "#/$defs/nullable_distance"},
+        "closest_component": {"type": ["string", "null"]},
+        "closest_human_part": {"type": ["string", "null"]},
+        "proximity_label": {
+          "enum": ["danger", "caution", "safe", null]
+        },
+        "boundary_margin_m": {"$ref": "#/$defs/nullable_distance"}
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {"distance_min_m": {"type": "null"}},
+            "required": ["distance_min_m"]
+          },
+          "then": {
+            "properties": {
+              "proximity_label": {"type": "null"},
+              "boundary_margin_m": {"type": "null"}
+            }
+          }
+        }
+      ]
+    },
+    "camera": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "camera_id",
+        "camera_family_id",
+        "pose_world",
+        "intrinsics",
+        "resolution"
+      ],
+      "properties": {
+        "camera_id": {"type": "string"},
+        "camera_family_id": {"type": "string"},
+        "pose_world": {"type": ["object", "null"]},
+        "intrinsics": {"type": ["object", "null"]},
+        "resolution": {
+          "type": "array",
+          "prefixItems": [
+            {"type": "integer", "minimum": 1},
+            {"type": "integer", "minimum": 1}
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        }
+      }
+    },
+    "visibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "human_visible_fraction",
+        "robot_visible_fraction"
+      ],
+      "properties": {
+        "human_visible_fraction": {"$ref": "#/$defs/nullable_fraction"},
+        "robot_visible_fraction": {"$ref": "#/$defs/nullable_fraction"}
+      }
+    },
+    "image_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "qc_status": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "nullable_vector3": {
+      "type": ["array", "null"],
+      "items": {"type": "number"},
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "nullable_distance": {
+      "type": ["number", "null"],
+      "minimum": 0
+    },
+    "nullable_fraction": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1
+    }
+  }
+}

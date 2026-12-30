@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "models": [
+    {
+      "id": "worker_debra",
+      "enabled": true,
+      "usd": ".venv-isaacsim/lib/python3.12/site-packages/isaacsim/extscache/omni.replicator.core-1.13.38+110.4.0.lx64.r.cp312/omni/replicator/core/tests/data/objects/Worker/Worker.usd",
+      "scale": 0.01,
+      "offset_z": 0.124,
+      "animation_time_range": [0.0, 581.0],
+      "joint_map": {}
+    },
+    {
+      "id": "mixamo_worker_02",
+      "enabled": true,
+      "usd": "assets/humans/mixamo_worker_02/mixamo_worker_02.usdc",
+      "scale": 1.0,
+      "offset_z": 0.0486,
+      "animation_time_range": [0.0, 0.0],
+      "joint_prefix": "mixamorig1_",
+      "joint_map": {}
+    },
+    {
+      "id": "mixamo_worker_03", "enabled": true,
+      "usd": "assets/humans/mixamo_worker_03/mixamo_worker_03.usdc",
+      "scale": 1.0, "offset_z": 0.0649, "animation_time_range": [0.0, 0.0],
+      "joint_prefix": "mixamorig2_", "joint_map": {}
+    },
+    {
+      "id": "mixamo_worker_04", "enabled": true,
+      "usd": "assets/humans/mixamo_worker_04/mixamo_worker_04.usdc",
+      "scale": 1.0, "offset_z": 0.0596, "animation_time_range": [0.0, 0.0],
+      "joint_prefix": "mixamorig12_", "joint_map": {}
+    },
+    {
+      "id": "mixamo_worker_05", "enabled": true,
+      "usd": "assets/humans/mixamo_worker_05/mixamo_worker_05.usdc",
+      "scale": 1.0, "offset_z": 0.04, "animation_time_range": [0.0, 0.0],
+      "joint_prefix": "mixamorig7_", "joint_map": {}
+    },
+    {
+      "id": "mixamo_worker_06", "enabled": true,
+      "usd": "assets/humans/mixamo_worker_06/mixamo_worker_06.usdc",
+      "scale": 1.0, "offset_z": 0.0282, "animation_time_range": [0.0, 0.0],
+      "joint_prefix": "mixamorig4_", "joint_map": {}
+    },
+    {
+      "id": "mixamo_worker_07", "enabled": true,
+      "usd": "assets/humans/mixamo_worker_07/mixamo_worker_07.usdc",
+      "scale": 1.0, "offset_z": 0.055, "animation_time_range": [0.0, 0.0],
+      "joint_prefix": "mixamorig_", "joint_map": {}
+    },
+    {
+      "id": "mixamo_worker_08", "enabled": true,
+      "usd": "assets/humans/mixamo_worker_08/mixamo_worker_08.usdc",
+      "scale": 1.0, "offset_z": 0.0475, "animation_time_range": [0.0, 0.0],
+      "joint_prefix": "mixamorig_", "joint_map": {}
+    },
+    {
+      "id": "mixamo_worker_09", "enabled": true,
+      "usd": "assets/humans/mixamo_worker_09/mixamo_worker_09.usdc",
+      "scale": 1.0, "offset_z": 0.04, "animation_time_range": [0.0, 0.0],
+      "joint_prefix": "mixamorig7_", "joint_map": {}
+    },
+    {
+      "id": "mixamo_worker_10", "enabled": true,
+      "usd": "assets/humans/mixamo_worker_10/mixamo_worker_10.usdc",
+      "scale": 1.0, "offset_z": 0.0459, "animation_time_range": [0.0, 0.0],
+      "joint_prefix": "mixamorig9_", "joint_map": {}
+    }
+  ]
+}
