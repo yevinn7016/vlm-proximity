@@ -1,4 +1,3 @@
-
 # 🤖 VLM-Proximity
 
 **Vision-Language Model 기반 협동로봇 작업 환경의 공간 추론 및 위험도 판단 연구**
@@ -130,7 +129,21 @@ Palletizing은 초기 Smoke Test 단계이며, Machine Tending의 일부 복구 
 
 > 데이터 전처리 및 학습 데이터 구성
 
-<!-- 담당 팀원 작성 예정 -->
+
+### 5.1 학습 형식 변환
+
+한·영 QA를 VLM 학습 형식(이미지 + 프롬프트 + 정답)으로 변환합니다. 학습 입력에는 평가와 같은 프롬프트(B1 v2)를 사용하고, 정답은 `{"answer": "..."}` 형식으로 통일했습니다.
+
+| 학습 데이터 | 이미지 | QA |
+|---|---:|---:|
+| Pick & Place | 800 | 8,000 |
+| Machine Tending | 400 | 4,000 |
+| **Total** | **1,200** | **12,000** |
+
+- **QA 유형 (5종 × 한·영)** — 거리, 위험도, 상대 위치, 최근접 로봇 링크, 설명
+- **변환 검사** — 이미지 누락 0건, 프롬프트 내 정답 거리 노출 0건
+
+📂 [변환 코드](./vlm_training/train/prep_isaac_qa5.py) · [데이터 통계](./vlm_training/results/stats/)
 
 ---
 
@@ -138,7 +151,43 @@ Palletizing은 초기 Smoke Test 단계이며, Machine Tending의 일부 복구 
 
 > VLM 모델 선정, Baseline 실험 및 Fine-tuning
 
-<!-- 담당 팀원 작성 예정 -->
+
+### 6.1 Model Selection
+
+학습하지 않은 VLM을 공개 벤치마크 2종으로 비교했습니다.
+
+| Model | CV-Bench 3D (EN) | CV-Bench 3D (KO) | SpatialRGPT 정성 (EN) | SpatialRGPT 정량 ±25% (EN) |
+|---|---:|---:|---:|---:|
+| **Qwen3-VL-8B** | **0.923** | **0.902** | 0.830 | **0.349** |
+| Qwen3-VL-4B | 0.918 | 0.848 | 0.807 | 0.304 |
+| Qwen3.5-9B | 0.915 | 0.896 | **0.845** | 0.287 |
+| Qwen3.5-4B | 0.777 | 0.858 | 0.814 | 0.346 |
+
+- "어느 쪽이 더 가까운가" 같은 비교는 잘하지만, 거리 수치는 약 30%만 정답의 ±25% 안에 들었습니다.
+- 영어와 한국어에서 모두 높은 점수를 유지한 **Qwen3-VL-8B**를 기본 모델로 선정했습니다.
+
+### 6.2 Fine-tuning Setup
+
+| 항목 | 설정 |
+|---|---|
+| Base Model | Qwen3-VL-8B-Instruct |
+| Method | LoRA (r=16, alpha=32, dropout=0.05), 언어 모델 선형층만 학습 |
+| Learning Rate | 1e-4 (cosine) |
+| Epoch / Batch | 2 epoch / 4 × gradient accumulation 4 |
+| Hardware | NVIDIA RTX PRO 6000 Blackwell 96GB × 1 |
+
+### 6.3 Experiments
+
+| 실험 | 학습 데이터 | QA | Seed | Steps | 학습 시간 |
+|---|---|---:|:---:|---:|---:|
+| Baseline | 학습 없음 | - | - | - | - |
+| P1-PP | Pick & Place | 8,000 | 0, 1 | 1,000 | 114분 |
+| P1-MT | Machine Tending | 4,000 | 0 | 500 | 57분 |
+| P1-ALL | Pick & Place + Machine Tending | 12,000 | 0, 1 | 1,500 | 172분 |
+
+※ Steps와 학습 시간은 Seed 1회 기준입니다.
+
+📂 [학습·평가 코드](./vlm_training/) · [모델별 상세 설정](./vlm_training/results/MODELS_v63_mt_qa5.md)
 
 ---
 
@@ -147,6 +196,39 @@ Palletizing은 초기 Smoke Test 단계이며, Machine Tending의 일부 복구 
 > 공간 추론 및 위험도 판단 성능 평가
 
 <!-- 평가 지표, 실험 결과 및 비교 그래프 추가 예정 -->
+
+### 7.1 Fine-tuning Results
+
+학습에 쓰지 않은 Test 이미지로 평가한 1차 채점 결과이며, 최종 수치는 정식 채점 후 갱신할 예정입니다. 한·영 평균이고, P1-PP와 P1-ALL은 Seed 2개의 평균입니다. Baseline은 학습하지 않은 Qwen3-VL-8B입니다.
+
+**Pick & Place Test (100장)**
+
+| Model | 거리 MAE ↓ | 거리 ±25% ↑ | 위험도 정확도 ↑ | Danger 재현율 ↑ | 상대 위치 ↑ | 최근접 링크 ↑ |
+|---|---:|---:|---:|---:|---:|---:|
+| Baseline | 0.66 m | 0.05 | 0.35 | 0.00 | 0.04 | 0.00 |
+| P1-PP | 0.06 m | 0.90 | 0.83 | 0.83 | 0.85 | 0.77 |
+| P1-MT | 0.18 m | 0.60 | 0.53 | 0.40 | 0.62 | 0.03 |
+| **P1-ALL** | **0.06 m** | **0.91** | **0.90** | 0.82 | **0.88** | 0.71 |
+
+**Machine Tending Test (50장)**
+
+| Model | 거리 MAE ↓ | 거리 ±25% ↑ | 위험도 정확도 ↑ | Danger 재현율 ↑ | 상대 위치 ↑ | 최근접 링크 ↑ |
+|---|---:|---:|---:|---:|---:|---:|
+| Baseline | 0.43 m | 0.31 | 0.33 | 0.00 | 0.21 | 0.00 |
+| P1-PP | 0.56 m | 0.14 | 0.43 | 0.96 | 0.23 | 0.52 |
+| P1-MT | 0.11 m | 0.79 | 0.78 | 0.62 | 0.86 | 0.74 |
+| **P1-ALL** | **0.11 m** | 0.77 | **0.92** | 0.94 | **0.92** | 0.71 |
+
+- **학습 효과** — Baseline은 위험 장면을 한 번도 Danger로 답하지 않았습니다. P1-ALL의 Danger 재현율은 Pick & Place 0.82, Machine Tending 0.94입니다.
+- **공정 간 차이** — Pick & Place만 학습한 모델은 Machine Tending에서 거리 오차가 Baseline보다 커졌습니다(0.43 → 0.56 m). 거리를 실제보다 가깝게 답해 Danger 재현율은 높지만 위험도 정확도는 낮습니다.
+- **공정 통합 학습** — 두 공정을 함께 학습한 P1-ALL이 두 Test에서 가장 고른 성능을 보였습니다.
+
+**한계**
+
+- 모든 결과는 Isaac Sim 합성 이미지 기준이며, 실제 작업 환경에서는 검증하지 않았습니다.
+- Machine Tending의 상대 위치 정답은 오른쪽과 앞뿐이어서, 4방향 판단 성능으로 해석할 수 없습니다.
+
+📂 [예측 결과 및 점수표](./vlm_training/results/)
 
 ---
 
@@ -177,7 +259,7 @@ vlm-proximity/
 | 담당자 | 역할 | 주요 업무 |
 |---|---|---|
 | [김예빈](https://github.com/yevinn7016) | Dataset Generation | Isaac Sim 환경 구축, 데이터셋 생성, GT 산출, QC 및 데이터셋 관리 |
-| Team Member | 작성 예정 | 작성 예정 |
+| [유채원] (https://github.com/chaewon12345) | VLM Baseline & Fine-tuning | GPU 서버 실험 환경 운영, VLM 비교 및 모델 선정, 학습 데이터 변환, LoRA 학습·추론, 1차 결과 분석 |
 | Team Member | 작성 예정 | 작성 예정 |
 
 ---
