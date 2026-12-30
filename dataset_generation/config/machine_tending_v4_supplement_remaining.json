@@ -1,0 +1,16 @@
+{
+  "version": "machine_tending_v4_supplement_remaining_v1",
+  "selection_policy": "seed ascending after full Runner-equivalent QC",
+  "cells": [
+    {
+      "stage": 2,
+      "risk": "caution",
+      "quota": 3
+    },
+    {
+      "stage": 3,
+      "risk": "caution",
+      "quota": 8
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "version": "machine_tending_v4_supplement_21_v1",
+  "description": "Missing cells from the immutable 479-sample v4 dataset",
+  "cells": [
+    {"stage": 1, "risk": "caution", "quota": 1},
+    {"stage": 2, "risk": "caution", "quota": 10},
+    {"stage": 3, "risk": "caution", "quota": 10}
+  ]
+}

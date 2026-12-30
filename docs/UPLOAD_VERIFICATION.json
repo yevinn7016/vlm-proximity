@@ -1,0 +1,18 @@
+{
+  "selected_files": 32,
+  "matched": 32,
+  "selected_bytes": 578387,
+  "syntax_errors": [],
+  "credential_signature_files": [],
+  "files_over_10MiB": [],
+  "asset_or_env_files": [],
+  "copyright": [
+    {
+      "file": "tests/nvidia_examples/tutorial_18_pick_place_integrated_qc.py",
+      "nvidia_notice": true,
+      "apache_spdx": true
+    }
+  ],
+  "cancelled_dataset_audit": "Incomplete; no new dataset validation conclusion",
+  "scope": "static source preservation checks only"
+}
